@@ -49,9 +49,38 @@ canvas#map{position:fixed;inset:auto;right:8px;top:calc(40px + env(safe-area-ins
 #ped [data-k=n]{grid-area:nitro;margin-bottom:14px}#ped [data-k=hb]{grid-area:hand;margin-bottom:14px}#ped [data-k=b]{grid-area:brake}#gas{grid-area:gas}
 #tower{position:fixed;left:10px;top:calc(82px + env(safe-area-inset-top,0px));font-size:11px;line-height:1.5;text-shadow:1px 1px 2px #000;pointer-events:none;white-space:pre}
 #lights{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:#111;padding:10px 14px;border-radius:12px;font-size:28px;letter-spacing:6px;white-space:nowrap}
+
+/* Grand Prix-inspired startup screen */
+#loading-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#252a35 0%,#0b0d12 58%,#050608 100%);color:#fff;transition:opacity .55s ease,visibility .55s ease}
+#loading-screen::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 34px,#ffffff08 35px 37px,transparent 38px 72px);opacity:.55}
+#loading-screen.done{opacity:0;visibility:hidden;pointer-events:none}
+.loading-panel{position:relative;width:min(430px,84vw);text-align:center;padding:34px 24px}
+.loading-kicker{font:800 11px system-ui,sans-serif;letter-spacing:.38em;color:#f04438;margin-bottom:16px}
+.loading-title{margin:0;font:italic 1000 clamp(30px,8vw,48px)/.98 system-ui,sans-serif;letter-spacing:-.06em;text-transform:uppercase;text-shadow:0 4px 22px #000}
+.loading-title span{display:block;color:#f04438}
+.loading-sub{margin:13px 0 30px;color:#b9c0cc;font:700 10px system-ui,sans-serif;letter-spacing:.3em}
+.loading-lights{display:flex;justify-content:center;gap:12px;margin:0 auto 30px}
+.loading-lights i{width:17px;height:17px;border-radius:50%;background:#f04438;box-shadow:0 0 16px #f0443877;animation:grid-light 1s infinite alternate}
+.loading-lights i:nth-child(2){animation-delay:.18s}.loading-lights i:nth-child(3){animation-delay:.36s}.loading-lights i:nth-child(4){animation-delay:.54s}.loading-lights i:nth-child(5){animation-delay:.72s}
+@keyframes grid-light{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.12)}}
+.loading-track{height:5px;background:#ffffff24;border-radius:8px;overflow:hidden}
+.loading-track span{display:block;width:42%;height:100%;background:linear-gradient(90deg,#c4161c,#ff5548);box-shadow:0 0 14px #f04438;animation:loading-run 1.15s ease-in-out infinite}
+@keyframes loading-run{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
+.loading-status{margin-top:12px;color:#9da5b2;font:700 9px system-ui,sans-serif;letter-spacing:.25em}
+@media(prefers-reduced-motion:reduce){.loading-lights i,.loading-track span{animation:none}}
 </style>
 </head>
 <body>
+<div id="loading-screen" role="status" aria-label="Loading Car Racing Unlimited">
+  <div class="loading-panel">
+    <div class="loading-kicker">RACE WEEKEND · STARTING GRID</div>
+    <h1 class="loading-title">CAR RACING <span>UNLIMITED</span></h1>
+    <div class="loading-sub">GRAND CIRCUIT</div>
+    <div class="loading-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="loading-track" aria-hidden="true"><span></span></div>
+    <div class="loading-status">PREPARING YOUR RACE</div>
+  </div>
+</div>
 <div class="bar" id="top"><span id="lap"></span><span id="time"></span><span id="spd"></span></div>
 <canvas id="map" width="220" height="220" aria-label="Track map"></canvas><div id="pos"></div><div id="tower"></div><div id="lights" hidden></div>
 <div class="bar" id="pad"><button class="st0" data-k="l" aria-label="Steer left"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32L32 8v14h26v20H32v14z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg></button><button class="st0" data-k="r" aria-label="Steer right"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M58 32L32 8v14H6v20h26v14z" fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg></button><div id="wheel" class="st1"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="#17181c" stroke-width="12"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#666" stroke-width="1.5"/><path d="M12 46Q50 36 88 46L86 58Q62 56 57 90H43Q38 56 14 58Z" fill="#9aa0a8"/><circle cx="50" cy="52" r="13" fill="#222" stroke="#c4161c" stroke-width="3"/><rect x="46" y="1" width="8" height="13" fill="#e0261c"/></svg></div><input id="slide" class="st2" type="range" min="-100" max="100" value="0" aria-label="Steering slider"><div id="ped"><button data-k="hb" aria-label="Handbrake"><svg viewBox="0 0 64 80" aria-hidden="true"><path d="M6 76h52l-8-16H14z" fill="#222" stroke="#666"/><g class="lever"><rect x="27" y="14" width="10" height="52" rx="4" fill="#c7ccd3" transform="rotate(28 32 64)"/><rect x="38" y="6" width="16" height="28" rx="7" fill="#111" stroke="#888" transform="rotate(28 46 20)"/><circle cx="54" cy="6" r="4" fill="#e0261c"/></g></svg><b>HANDBRAKE</b></button><button data-k="b"><svg viewBox="0 0 64 80" aria-hidden="true"><rect x="28" y="52" width="8" height="28" fill="#777"/><rect x="2" y="14" width="60" height="42" rx="9" fill="#b9bec6" stroke="#555" stroke-width="3"/><rect x="10" y="22" width="44" height="4" rx="2" fill="#333"/><rect x="10" y="32" width="44" height="4" rx="2" fill="#333"/><rect x="10" y="42" width="44" height="4" rx="2" fill="#333"/></svg><b>BRAKE</b></button><button class="hot" data-k="n">Nitro</button><button id="gas" data-k="g"><svg viewBox="0 0 64 80" aria-hidden="true"><rect x="28" y="64" width="8" height="16" fill="#777"/><rect x="10" y="4" width="44" height="64" rx="10" fill="#b9bec6" stroke="#555" stroke-width="3"/><rect x="17" y="16" width="30" height="4" rx="2" fill="#333"/><rect x="17" y="27" width="30" height="4" rx="2" fill="#333"/><rect x="17" y="38" width="30" height="4" rx="2" fill="#333"/><rect x="17" y="49" width="30" height="4" rx="2" fill="#333"/></svg><b id="gl">GAS</b></button></div></div>
@@ -622,6 +651,11 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker registration failed:", err));
   });
 }
+</script>
+<script>
+window.addEventListener("load", () => {
+  window.setTimeout(() => document.getElementById("loading-screen")?.classList.add("done"), 900);
+});
 </script>
 </body>
 </html>
