@@ -1,7 +1,7 @@
 {
   "name": "Car Racing Unlimited: Grand Circuit",
-  "short_name": "Car Racing",
-  "description": "A 3D circuit racing game with rivals, nitro and multiple camera views.",
+  "short_name": "CR Unlimited",
+  "description": "Car Racing Unlimited — 3D Grand Circuit racing with rivals and nitro.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,10 +10,10 @@
   "theme_color": "#241257",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "./icon.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
