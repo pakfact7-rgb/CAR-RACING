@@ -1,0 +1,19 @@
+{
+  "name": "Car Racing Unlimited: Grand Circuit",
+  "short_name": "CR Unlimited",
+  "description": "Car Racing Unlimited — 3D Grand Circuit racing with rivals and nitro.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#241257",
+  "theme_color": "#241257",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png?v=4",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
