@@ -1,4 +1,4 @@
-const CACHE = "car-racing-shell-v6";
+const CACHE = "car-racing-shell-v7";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./apple-touch-icon.png?v=4", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
