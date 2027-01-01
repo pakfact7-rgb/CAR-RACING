@@ -236,10 +236,8 @@ for(let i=0;i<230;i++){const u=i/230;if(u>T0-.02&&u<T1+.02||Math.abs(u-RIV)<.035
   if(i%2)for(let k=0;k<3;k++)mesh(cone,c,p.x,3.5+k*1.7,p.z).scale.setScalar(1-k*.2);else{const l=mesh(leafGeo,0,p.x,4.6,p.z,null,leafMat([0x3f7f2a,0x56902f,0x6d9c35][i%3]));l.scale.set(rnd(4.5,6.5),rnd(3.5,5),rnd(4.5,6.5));l.rotation.y=rnd(0,6)}}
  else{const h=rnd(5,12);box(7,h,7,[0xc9b79c,0xa9644b,0xd8d2c4][i%3],p.x,h/2,p.z);for(let y=2;y<h-1;y+=2.4)box(7.1,1,5.5,0x33495c,p.x,y,p.z);box(7.5,.5,7.5,0x5f4a40,p.x,h,p.z);for(let k=rnd(1,4)|0;k--;)box(rnd(1,2.5),rnd(.6,2.5),rnd(1,2.5),0x6d6a66,p.x+rnd(-2,2),h+.8,p.z+rnd(-2,2))}}
 // formula car (nose points to -z)
-const flakes=sh=>{sh.vertexShader='varying vec3 vO;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>
-vO=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));');
- sh.fragmentShader='varying vec3 vO;\n'+sh.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>
-vec3 fc=floor(vO*40.);normal=normalize(normal+(fract(sin(vec3(dot(fc,vec3(12.9,78.2,37.7)),dot(fc,vec3(39.3,11.1,83.1)),dot(fc,vec3(73.1,52.2,9.3))))*43758.5)-.5)*.3);')};
+const flakes=sh=>{sh.vertexShader='varying vec3 vO;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));');
+ sh.fragmentShader='varying vec3 vO;\n'+sh.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nvec3 fc=floor(vO*40.);normal=normalize(normal+(fract(sin(vec3(dot(fc,vec3(12.9,78.2,37.7)),dot(fc,vec3(39.3,11.1,83.1)),dot(fc,vec3(73.1,52.2,9.3))))*43758.5)-.5)*.3);')};
 const paint=c=>{const m=new THREE.MeshPhysicalMaterial({color:c,metalness:.5,roughness:.3,clearcoat:1,clearcoatRoughness:.04});m.onBeforeCompile=flakes;return m};
 const COLORS=[['Red',0xc4161c],['Blue',0x1450c8],['Green',0x0d8a4a],['Yellow',0xf2b705],['Orange',0xe8610c],['Purple',0x6a2bbf],['Black',0x141518],['White',0xe9ebee]];let colour=0;
 const tyre=new THREE.CylinderGeometry(.5,.5,.55,20).rotateZ(Math.PI/2),rim=new THREE.CylinderGeometry(.27,.27,.58,12).rotateZ(Math.PI/2);
@@ -394,17 +392,14 @@ const holeMap=depthMap();
 const wetU={value:0};
 function patch(mesh,holes){const m=mesh.material;mesh.receiveShadow=false;m.customProgramCacheKey=()=>'fx'+holes;
  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,shU,{holes:{value:holeMap},wetAmt:wetU});
-  sh.vertexShader='varying vec3 vWp;\n'+sh.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>
-vWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+  sh.vertexShader='varying vec3 vWp;\n'+sh.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
   const pom=holes?`vec3 Vd=normalize(vWp-cameraPosition);vec2 q=vWp.xz,dq=Vd.xz/max(-Vd.y,.12)*.3/24.;float lay=0.,d=dep(q);
    for(int i=0;i<24;i++){if(lay>=d)break;q+=dq;lay+=1./24.;d=dep(q);}
    float slope=dep(q+vec2(.06,-.05))-dep(q-vec2(.06,-.05));
    gl_FragColor.rgb*=(1.-.65*d)*clamp(1.+slope*1.6,.6,1.6);`:'';
   sh.fragmentShader='varying vec3 vWp;\n'+sh.fragmentShader.replace('void main() {',shadowGLSL.replace('#include <packing>','')+`
    uniform float wetAmt;uniform sampler2D holes;float dep(vec2 p){return texture2D(holes,p/vec2(12.,24.)).r;}
-   void main() {`).replace('#include <fog_fragment>',pom+'gl_FragColor.rgb*=mix(.55,1.,sunlit(vWp));
-float gz=pow(1.-clamp(normalize(cameraPosition-vWp).y,0.,1.),3.);gl_FragColor.rgb=mix(gl_FragColor.rgb,gl_FragColor.rgb*.55+vec3(.35,.42,.52)*(.15+gz),wetAmt);
-#include <fog_fragment>')}}
+   void main() {`).replace('#include <fog_fragment>',pom+'gl_FragColor.rgb*=mix(.55,1.,sunlit(vWp));\nfloat gz=pow(1.-clamp(normalize(cameraPosition-vWp).y,0.,1.),3.);gl_FragColor.rgb=mix(gl_FragColor.rgb,gl_FragColor.rgb*.55+vec3(.35,.42,.52)*(.15+gz),wetAmt);\n#include <fog_fragment>')}}
 patch(roadMesh,true);patch(ground,false);receivers.push(roadMesh,ground,sky,spray.o,fire.o,smoke.o);
 // 7: wave simulation on the river
 const RW=256,RH=64;let cur=new Float32Array(RW*RH),old=new Float32Array(RW*RH),acc=0;
