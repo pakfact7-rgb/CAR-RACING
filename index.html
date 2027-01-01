@@ -17,7 +17,7 @@
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 html,body{margin:0;height:100%;overflow:hidden;background:#241257}
-body{font:700 14px system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+body{font:700 14px system-ui,sans-serif;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 canvas{position:fixed;inset:0}
 button{font:inherit;border:2px solid #fff8;border-radius:12px;background:#241257bb;color:#fff;padding:12px;touch-action:none}
 button.hot{background:#c4161c}
@@ -39,7 +39,7 @@ canvas#map{position:fixed;inset:auto;right:8px;top:calc(40px + env(safe-area-ins
 #pad{flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start}
 #pad>.st0{width:72px;min-height:80px;padding:6px}#wheel{flex:none}#slide{flex:none;width:44vw;max-width:260px;margin-bottom:12px}
 #ped{display:grid;grid-template-columns:repeat(2,76px);width:auto;margin-left:auto;direction:rtl}#ped button{direction:ltr;min-height:60px;padding:6px}
-.card,.card *{touch-action:pan-y}.card{max-height:80vh!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.card,.card *{touch-action:manipulation}.card{max-height:80vh!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .card .back{position:sticky;bottom:0;background:#c4161c}
 #menu{touch-action:none;background:#0003!important}
 #wheel{border:0!important;box-shadow:none!important;background:none!important}#wheel svg{width:100%;height:100%;pointer-events:none}
